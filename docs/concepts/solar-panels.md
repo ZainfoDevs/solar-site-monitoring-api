@@ -102,7 +102,7 @@ For example:
 
 The value must be greater than zero.
 
-The API stores panel capacity separately from actual power readings. Capacity describes what the panel is rated to produce, while a future power-reading resource will record measured output over time.
+The API stores panel capacity separately from measured power output. Each power reading records the panel's output at a specific time.
 
 ## Panel Status
 

@@ -6,7 +6,7 @@ The Solar Site Monitoring API is a Flask-based REST API for managing solar-power
 
 The project models a practical monitoring workflow based on experience with solar installations in South Africa’s telecommunications sector. It demonstrates backend API development alongside OpenAPI documentation, automated testing, database migrations, and docs-as-code practices.
 
-> **Project status:** Active development. The API currently supports health checks and full lifecycle management for base station sites and their solar-panel records.
+> **Project status:** Active development. The API currently supports health checks, site management, solar panel management, and recording and retrieving solar panel power readings. Future development will include JWT authentication and Docker containerization.
 
 ***
 
@@ -16,8 +16,9 @@ The API currently provides:
 
 * a health-check endpoint
 * site creation, listing, retrieval, partial updates, and deletion
-* solar-panel creation, listing, retrieval, partial updates, and deletion
-* a one-to-many relationship between sites and solar panels
+* solar panel creation, listing, retrieval, partial updates, and deletion
+* power reading creation and listing for each solar panel
+* one-to-many relationships between sites and solar panels, and between solar panels and power readings
 * request validation and structured error responses
 * SQLite data storage through SQLAlchemy
 * database migrations through Alembic and Flask-Migrate
@@ -64,9 +65,11 @@ solar-site-monitoring-api/
 │   ├── resources/
 │   │   ├── __init__.py
 │   │   ├── health.py
+│   │   ├── power_readings.py
 │   │   ├── sites.py
 │   │   └── solar_panels.py
 │   ├── __init__.py
+│   ├── database_types.py
 │   ├── extensions.py
 │   ├── models.py
 │   └── schemas.py
@@ -87,15 +90,19 @@ solar-site-monitoring-api/
 │   └── quickstart.md
 ├── migrations/
 │   ├── versions/
-│   │   ├── be46c1c6dc81_create_sites_table.py
-│   │   └── 7ad193c2ab9f_create_solar_panels_table.py
+│   │   ├── 7ad193c2ab9f_create_solar_panels_table.py
+│   │   ├── 91c8a97089da_create_power_readings_table.py
+│   │   └── be46c1c6dc81_create_sites_table.py
 │   ├── README
 │   ├── alembic.ini
 │   ├── env.py
 │   └── script.py.mako
 ├── tests/
 │   ├── conftest.py
+│   ├── test_database_types.py
 │   ├── test_health.py
+│   ├── test_power_reading_schemas.py
+│   ├── test_power_readings.py
 │   ├── test_site_schemas.py
 │   ├── test_sites.py
 │   ├── test_solar_panel_schemas.py
@@ -214,7 +221,7 @@ Install the development dependencies, then run:
 python -m pytest
 ```
 
-A successful test run confirms that the health endpoint, site operations, solar-panel operations, and schema validation behave as expected.
+The test suite covers the health endpoint, site operations, solar panel operations, power reading operations, and schema validation.
 
 ***
 
